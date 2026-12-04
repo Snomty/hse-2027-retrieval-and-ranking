@@ -1,21 +1,27 @@
 
-# HW2 — VK MARCO text ranking
+# HW3 — VK MARCO Learning to Rank
 
 - Kaggle nick: **Snomty**
-- Kaggle команда (в лидерборде результат под ней) **Minakov Danil**
-- Public LB: **0.61670**
+- Kaggle команда (в лидерборде результат под ней): **Minakov Danil**
+- Public LB: **0.62372**
 
 ## Модель
 
-BM25F с лемматизацией pymorphy3, Body усечён до 300 лемм.
-Параметры: k1=0.7, b_title=0.5, b_body=0.75, w_title=12.0, w_body=1.0.
+CatBoostRanker с функцией потерь YetiRank.
+Признаки: 67 исходных + 67 z-score внутри запроса (нормировка по QueryId) = 134.
 
-## nDCG@10 на train (CV 5 folds)
+## Лучшие гиперпараметры
 
-- tfidf_baseline: 0.8109 ± 0.0080
-- bm25f_base: 0.8219 ± 0.0053
-- bm25f_tuned2 (финал): 0.8283 ± 0.0068
+- iterations: 1000
+- learning_rate: 0.05
+- depth: 6
+- l2_leaf_reg: 3.0
+- loss_function: YetiRank
+- eval_metric: NDCG:top=10
+- early_stopping_rounds: 100
+- use_best_model: True
+- random_seed: 42
 
 ## Время работы
 
-~5–6 минут, пик памяти ~2–3 ГБ.
+~4–5 минут, пик памяти ~2–3 ГБ.
