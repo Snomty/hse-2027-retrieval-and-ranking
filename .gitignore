@@ -27,6 +27,7 @@ homeworks/hw3-learning-to-rank/utils.py
 homeworks/hw3-learning-to-rank/data/
 
 project/data
+project/.venv_dev
 project/experiments
 project/cache
 project/cache_bak
