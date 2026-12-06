@@ -33,4 +33,5 @@ project/cache
 project/cache_bak
 project/results_bak
 project/catboost_info
+project/results/EXPERIMENTS.md
 

@@ -35,8 +35,7 @@
 
 Единственная открытая модель - `intfloat/multilingual-e5-small` (~471 МБ).
 Скачивается с HuggingFace автоматически при первом запуске и кэшируется в
-`~/.cache/huggingface`. 
-
+`~/.cache/huggingface`.
 
 ### Модель
 
@@ -58,8 +57,14 @@
 
 ## Как запустить
 
+Положить данные в папку  `data/`
+
 ```bash
-cd project
+cd project 
+
+python3 -m venv .venv
+source .venv/bin/activate
+
 pip install -r requirements.txt
 
 python solution.py data --submission_file=submission.csv
