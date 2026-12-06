@@ -25,3 +25,11 @@ homeworks/hw3-learning-to-rank/experiments/
 homeworks/hw3-learning-to-rank/results/
 homeworks/hw3-learning-to-rank/utils.py
 homeworks/hw3-learning-to-rank/data/
+
+project/data
+project/experiments
+project/cache
+project/cache_bak
+project/results_bak
+project/catboost_info
+
